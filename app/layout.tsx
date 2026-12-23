@@ -8,7 +8,6 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "NNRG - Nalla Narasimha Reddy Education Society's Group of Institutions",
   description: "Nalla Narasimha Reddy Education Society's Group of Institutions - Integrated Campus",
-  generator: "v0.dev",
 }
 
 export default function RootLayout({

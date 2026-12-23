@@ -12,7 +12,6 @@ const config: Config = {
     extend: {
       colors: {
         primary: "#e74c3c",
-        secondary: "#3498db",
         dark: "#003366",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

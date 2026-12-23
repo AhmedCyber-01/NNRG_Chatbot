@@ -19,8 +19,9 @@ export default function ERPLoginModal({ isOpen, onClose }: ERPLoginModalProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Simple validation - password should be same as roll number
-    if (!rollNumber) {
+    // This is a demo login, not real security. It only opens made-up records.
+    const id = rollNumber.trim().toUpperCase()
+    if (!id) {
       setError("Please enter your roll number")
       return
     }
@@ -30,13 +31,15 @@ export default function ERPLoginModal({ isOpen, onClose }: ERPLoginModalProps) {
       return
     }
 
-    if (password !== rollNumber) {
-      setError("Invalid credentials. Hint: Password is same as roll number")
+    if (password.trim().toUpperCase() !== id) {
+      setError("Invalid credentials. For the demo, the password is the same as the roll number")
       return
     }
 
     // Successful login - redirect to student dashboard
-    router.push(`/erp/dashboard?id=${rollNumber}`)
+    setError("")
+    setPassword("")
+    router.push(`/erp/dashboard?id=${encodeURIComponent(id)}`)
     onClose()
   }
 
@@ -47,7 +50,7 @@ export default function ERPLoginModal({ isOpen, onClose }: ERPLoginModalProps) {
       <div className="modal-content">
         <div className="modal-header">
           <h2>NNRG ERP Login</h2>
-          <button className="close-modal" onClick={onClose}>
+          <button className="close-modal" aria-label="Close login" onClick={onClose}>
             &times;
           </button>
         </div>
@@ -81,10 +84,7 @@ export default function ERPLoginModal({ isOpen, onClose }: ERPLoginModalProps) {
             </button>
           </form>
           <div className="login-help">
-            <p>
-              Forgot password? <a href="#">Click here</a>
-            </p>
-            <p>Note: Default password is your roll number</p>
+            <p>Demo login: use DEMO001 to DEMO005 as both the roll number and the password.</p>
           </div>
         </div>
       </div>

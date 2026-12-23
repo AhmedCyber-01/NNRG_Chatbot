@@ -1,36 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
-import { getStudentById, type Student } from "@/lib/mock-students"
+import { getSemesterTotals, getStudentById } from "@/lib/mock-students"
 
 export default function StudentDashboard() {
   const searchParams = useSearchParams()
-  const studentId = searchParams.get("id")
-  const [student, setStudent] = useState<Student | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    if (studentId) {
-      const foundStudent = getStudentById(studentId)
-      if (foundStudent) {
-        setStudent(foundStudent)
-      }
-    }
-    setLoading(false)
-  }, [studentId])
-
-  if (loading) {
-    return (
-      <div className="student-dashboard">
-        <div className="container">
-          <h1>Loading...</h1>
-        </div>
-      </div>
-    )
-  }
+  const student = getStudentById(searchParams.get("id") ?? "")
 
   if (!student) {
     return (
@@ -51,6 +28,7 @@ export default function StudentDashboard() {
       <div className="container">
         <div className="dashboard-header">
           <h1 style={{ marginBottom: "20px", color: "#003366" }}>Student Academic Record</h1>
+          <p style={{ marginBottom: "15px" }}>Demo page. This student and these grades are made up.</p>
           <div className="student-info">
             <div className="student-details">
               <div>
@@ -83,7 +61,7 @@ export default function StudentDashboard() {
               </div>
             </div>
             <div className="student-photo">
-              <Image src={student.photo || "/placeholder.svg"} alt={student.name} width={120} height={150} />
+              <Image src={student.photo} alt={student.name} width={120} height={150} />
             </div>
           </div>
         </div>
@@ -116,8 +94,8 @@ export default function StudentDashboard() {
               </tbody>
             </table>
             <div className="semester-footer">
-              <div className="credits">CREDITS: {semester.totalCredits}</div>
-              <div className="sgpa">SGPA: {semester.sgpa.toFixed(2)}</div>
+              <div className="credits">CREDITS: {getSemesterTotals(semester).credits}</div>
+              <div className="sgpa">SGPA: {getSemesterTotals(semester).sgpa.toFixed(2)}</div>
             </div>
           </div>
         ))}
