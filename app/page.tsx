@@ -39,54 +39,46 @@ export default function Home() {
                 <Link href="/">HOME</Link>
               </li>
               <li>
-                <Link href="/about">ABOUT US</Link>
+                <a href="https://nnrg.edu.in/about-us.php">ABOUT US</a>
               </li>
               <li>
-                <Link href="/academics">ACADEMICS</Link>
+                <a href="https://nnrg.edu.in/courses-offered.php">ACADEMICS</a>
               </li>
               <li>
-                <Link href="/programs">PROGRAMS</Link>
+                <a href="#schools">PROGRAMS</a>
               </li>
               <li>
-                <Link href="/facilities">FACILITIES</Link>
+                <a href="#facilities">FACILITIES</a>
               </li>
               <li>
-                <Link href="/placements">PLACEMENTS</Link>
+                <a href="https://nnrg.edu.in/placement-cell.php">PLACEMENTS</a>
               </li>
               <li>
-                <Link href="/iqac">IQAC</Link>
+                <a href="https://nnrg.edu.in/iqac.php">IQAC</a>
               </li>
               <li>
-                <Link href="/research">R&I</Link>
+                <a href="#research">R&I</a>
               </li>
               <li>
-                <Link href="/feedback">FEEDBACK</Link>
+                <a href="https://nnrg.edu.in/PDF/FeedbackReport.pdf">FEEDBACK</a>
               </li>
               <li>
-                <Link href="/nirf">NIRF</Link>
+                <a href="https://nnrg.edu.in/PDF/NIRF/2026/NNRGNIRF-OVERALL.pdf">NIRF</a>
               </li>
               <li>
-                <Link href="/gallery">GALLERY</Link>
+                <a href="https://nnrg.edu.in/events-gallery.php">GALLERY</a>
               </li>
               <li>
-                <Link href="/naac">NAAC</Link>
+                <a href="https://nnrg.edu.in/PDF/NNRG-SSR.pdf">NAAC</a>
               </li>
               <li>
-                <Link href="/contact">CONTACT US</Link>
+                <a href="https://nnrg.edu.in/contact-us.php">CONTACT US</a>
               </li>
               <li>
-                <Link href="/webmail">WEB MAIL</Link>
+                <a href="https://mail.hostinger.com/auth/login">WEB MAIL</a>
               </li>
               <li>
-                <a
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    setIsERPModalOpen(true)
-                  }}
-                >
-                  ERP
-                </a>
+                <a href="#erp" onClick={(e) => { e.preventDefault(); setIsERPModalOpen(true) }}>ERP</a>
               </li>
             </ul>
           </div>
@@ -116,7 +108,7 @@ export default function Home() {
             <div className="news-item">
               <p className="news-date">Jul-Oct 2024</p>
               <p className="news-title">
-                Heartly Congratulations to Mr. N. Suresh, Assistant Professor, ECE Department for certified as Topper
+                Hearty congratulations to Mr. N. Suresh, Assistant Professor, ECE Department for being certified as a Topper
                 (Top 2%) with Elite + Gold batch
               </p>
             </div>
@@ -125,15 +117,17 @@ export default function Home() {
       </section>
 
       {/* Schools Section */}
-      <section className="schools">
+      <section className="schools" id="schools">
         <div className="school school-engineering">
           <h2>School of Engineering</h2>
           <p>
-            The School of Engineering was started at NNRG in 2009. It Offers With 5 Branches (Computer Science &
+            The School of Engineering was started at NNRG in 2009. It offers 5 branches (Computer Science &
             Engineering, Electronics & Communication Engineering, Mechanical Engineering, Civil Engineering and
             Electrical & Electronics Engineering)
           </p>
-          <button className="view-more">View More..</button>
+          <a className="view-more" href="https://nnrg.edu.in/school-of-engineering.php">
+            View More..
+          </a>
         </div>
         <div className="school school-pharmacy">
           <h2>School of Pharmacy</h2>
@@ -141,7 +135,9 @@ export default function Home() {
             The seeds were sown in 2009 for School of pharmacy and it is offering the fruits of success to hundreds of
             pharmacy graduates and post-graduates. The mantra for career for sure.
           </p>
-          <button className="view-more">View More..</button>
+          <a className="view-more" href="https://nnrg.edu.in/">
+            View More..
+          </a>
         </div>
         <div className="school school-management">
           <h2>School of Management Sciences</h2>
@@ -149,7 +145,9 @@ export default function Home() {
             The School of Management Sciences was started at NNRG in 2009, and the intake is 120. It offers the students
             with all the specializations approved by JNTUH and high quality hands-on experience.
           </p>
-          <button className="view-more">View More..</button>
+          <a className="view-more" href="https://nnrg.edu.in/">
+            View More..
+          </a>
         </div>
       </section>
 
@@ -193,7 +191,7 @@ export default function Home() {
       </section>
 
       {/* Research and Development */}
-      <section className="research">
+      <section className="research" id="research">
         <div className="container">
           <h2 className="section-title">Research and Development CELL</h2>
           <div className="research-content">
@@ -224,8 +222,8 @@ export default function Home() {
                 </div>
                 <div className="research-text">
                   <p>
-                    Robotics center provides our students a practical application of technology and learning from their
-                    curriculum by participating in interestingly designed problem solving task.
+                    Robotics center provides our students with a practical application of technology and learning from their
+                    curriculum by participating in interestingly designed problem-solving tasks.
                   </p>
                 </div>
               </div>
@@ -235,7 +233,7 @@ export default function Home() {
       </section>
 
       {/* Facilities */}
-      <section className="facilities">
+      <section className="facilities" id="facilities">
         <div className="container">
           <h2 className="section-title">Our Facilities</h2>
           <div className="facilities-grid">
@@ -308,7 +306,7 @@ export default function Home() {
                 This Institute is affiliated to JNTU – Hyderabad. Approved by AICTE – New Delhi. NNRG was established in
                 the year 2009 with sole objective of providing world class technical education.
               </p>
-              <a href="#" className="read-more">
+              <a href="https://nnrg.edu.in/about-us.php" className="read-more">
                 READ MORE
               </a>
             </div>
@@ -316,7 +314,7 @@ export default function Home() {
               <h2>About Us</h2>
               <p>
                 NNRG believes that our country can only progress through skilled manpower. Discipline, Hard work,
-                Respect& Values are the hallmarks of NNRG. The motto of NNRG is "Dream Big and Aim High".
+                Respect & Values are the hallmarks of NNRG. The motto of NNRG is &quot;Dream Big and Aim High&quot;.
               </p>
               <p>
                 Nalla Narasimha Reddy Education Society is established and registered with a primary objective of
@@ -328,7 +326,7 @@ export default function Home() {
                 and Management programs under the banner of Nalla Narasimha Reddy Education Society&apos;s (NNRG) Group
                 of Institutions is started.
               </p>
-              <a href="#" className="read-more">
+              <a href="https://nnrg.edu.in/about-us.php" className="read-more">
                 READ MORE
               </a>
             </div>
@@ -355,22 +353,22 @@ export default function Home() {
               <h3>Quick Links</h3>
               <ul>
                 <li>
-                  <a href="#">Home</a>
+                  <Link href="/">Home</Link>
                 </li>
                 <li>
-                  <a href="#">About Us</a>
+                  <a href="https://nnrg.edu.in/about-us.php">About Us</a>
                 </li>
                 <li>
-                  <a href="#">Academics</a>
+                  <a href="https://nnrg.edu.in/courses-offered.php">Academics</a>
                 </li>
                 <li>
-                  <a href="#">Admissions</a>
+                  <a href="https://nnrg.edu.in/admission-process.php">Admissions</a>
                 </li>
                 <li>
-                  <a href="#">Placements</a>
+                  <a href="https://nnrg.edu.in/placement-cell.php">Placements</a>
                 </li>
                 <li>
-                  <a href="#">Contact Us</a>
+                  <a href="https://nnrg.edu.in/contact-us.php">Contact Us</a>
                 </li>
               </ul>
             </div>
@@ -378,19 +376,13 @@ export default function Home() {
               <h3>Connect With Us</h3>
               <p>Follow us on social media for updates and news</p>
               <div className="social-links">
-                <a href="#">
-                  <i className="fab fa-facebook-f"></i>
-                </a>
-                <a href="#">
-                  <i className="fab fa-twitter"></i>
-                </a>
-                <a href="https://www.instagram.com/nnrg_group/?hl=en">
+                <a href="https://www.instagram.com/nnrg_group/?hl=en" aria-label="Instagram">
                   <i className="fab fa-instagram"></i>
                 </a>
-                <a href="https://www.linkedin.com/school/nalla-narasimha-reddy-education-society-group-of-institutions/">
+                <a href="https://www.linkedin.com/school/nalla-narasimha-reddy-education-society-group-of-institutions/" aria-label="LinkedIn">
                   <i className="fab fa-linkedin-in"></i>
                 </a>
-                <a href="https://www.youtube.com/channel/UCrTtkiv-E0syMdRFZJsXQkg/videos">
+                <a href="https://www.youtube.com/channel/UCrTtkiv-E0syMdRFZJsXQkg/videos" aria-label="YouTube">
                   <i className="fab fa-youtube"></i>
                 </a>
               </div>

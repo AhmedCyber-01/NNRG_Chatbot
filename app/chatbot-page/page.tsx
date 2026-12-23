@@ -14,7 +14,7 @@ export default function ChatbotPage() {
             <li>Admission procedures</li>
             <li>Campus facilities</li>
             <li>Faculty information</li>
-            <li>Course syllabi (upload PDFs for more detailed information)</li>
+            <li>Course and lab syllabi</li>
           </ul>
           <p className="text-sm text-gray-600 italic">
             The chatbot appears as a floating button in the bottom right corner of the screen. Click it to start

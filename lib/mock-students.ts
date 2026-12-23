@@ -13,8 +13,6 @@ export interface Semester {
   year: number
   semesterNumber: number
   subjects: Subject[]
-  totalCredits: number
-  sgpa: number
 }
 
 export interface Subject {
@@ -25,7 +23,8 @@ export interface Subject {
   credits: number
 }
 
-// Mock student data
+// Made-up students for the demo ERP page. Never put real student details here:
+// this file is sent to every visitor's browser.
 export const mockStudents: Student[] = [
   {
     id: "DEMO001",
@@ -34,7 +33,7 @@ export const mockStudents: Student[] = [
     parentName: "DEMO PARENT",
     parentContact: "00000 00000",
     address: "SAMPLE ADDRESS, HYDERABAD",
-    photo: "/images/student-photo.jpg",
+    photo: "/images/student-placeholder.svg",
     semesters: [
       {
         year: 1,
@@ -55,8 +54,6 @@ export const mockStudents: Student[] = [
           },
           { code: "21EE108ES", name: "BASIC ELECTRICAL ENGINEERING LAB", grade: "O", gradePoints: 10, credits: 1 },
         ],
-        totalCredits: 19,
-        sgpa: 7.68,
       },
       {
         year: 1,
@@ -70,8 +67,6 @@ export const mockStudents: Student[] = [
           { code: "21CS206ES", name: "PROGRAMMING FOR PROBLEM SOLVING LAB", grade: "O", gradePoints: 10, credits: 1.5 },
           { code: "21MC209ES", name: "ENVIRONMENTAL SCIENCE", grade: "PASS", gradePoints: 0, credits: 0 },
         ],
-        totalCredits: 18,
-        sgpa: 7.36,
       },
       {
         year: 2,
@@ -86,8 +81,6 @@ export const mockStudents: Student[] = [
           { code: "21CS307PC", name: "IT WORKSHOP", grade: "O", gradePoints: 10, credits: 1.5 },
           { code: "21CS308PC", name: "DATABASE MANAGEMENT SYSTEMS LAB", grade: "A", gradePoints: 8, credits: 1.5 },
         ],
-        totalCredits: 21.5,
-        sgpa: 7.23,
       },
       {
         year: 2,
@@ -114,8 +107,6 @@ export const mockStudents: Student[] = [
           },
           { code: "21CS408PC", name: "OBJECT ORIENTED PROGRAMMING LAB", grade: "A", gradePoints: 8, credits: 1.5 },
         ],
-        totalCredits: 19.5,
-        sgpa: 7.41,
       },
     ],
   },
@@ -126,7 +117,7 @@ export const mockStudents: Student[] = [
     parentName: "DEMO PARENT",
     parentContact: "00000 00000",
     address: "SAMPLE ADDRESS, HYDERABAD",
-    photo: "/images/student-photo.jpg",
+    photo: "/images/student-placeholder.svg",
     semesters: [
       {
         year: 1,
@@ -147,8 +138,6 @@ export const mockStudents: Student[] = [
           },
           { code: "21EE108ES", name: "BASIC ELECTRICAL ENGINEERING LAB", grade: "A+", gradePoints: 9, credits: 1 },
         ],
-        totalCredits: 19,
-        sgpa: 7.82,
       },
       {
         year: 1,
@@ -162,8 +151,6 @@ export const mockStudents: Student[] = [
           { code: "21CS206ES", name: "PROGRAMMING FOR PROBLEM SOLVING LAB", grade: "O", gradePoints: 10, credits: 1.5 },
           { code: "21MC209ES", name: "ENVIRONMENTAL SCIENCE", grade: "PASS", gradePoints: 0, credits: 0 },
         ],
-        totalCredits: 18,
-        sgpa: 7.64,
       },
     ],
   },
@@ -174,7 +161,7 @@ export const mockStudents: Student[] = [
     parentName: "DEMO PARENT",
     parentContact: "00000 00000",
     address: "SAMPLE ADDRESS, HYDERABAD",
-    photo: "/images/student-photo.jpg",
+    photo: "/images/student-placeholder.svg",
     semesters: [
       {
         year: 1,
@@ -195,19 +182,17 @@ export const mockStudents: Student[] = [
           },
           { code: "21EE108ES", name: "BASIC ELECTRICAL ENGINEERING LAB", grade: "O", gradePoints: 10, credits: 1 },
         ],
-        totalCredits: 19,
-        sgpa: 9.34,
       },
     ],
   },
- {
+  {
     id: "DEMO004",
     name: "MEERA DEMO",
     email: "demo004@example.com",
     parentName: "DEMO PARENT",
     parentContact: "00000 00000",
     address: "SAMPLE ADDRESS, HYDERABAD",
-    photo: "/images/student-photo.jpg",
+    photo: "/images/student-placeholder.svg",
     semesters: [
       {
         year: 1,
@@ -228,8 +213,6 @@ export const mockStudents: Student[] = [
           },
           { code: "21EE108ES", name: "BASIC ELECTRICAL ENGINEERING LAB", grade: "O", gradePoints: 10, credits: 1 },
         ],
-        totalCredits: 19,
-        sgpa: 7.68,
       },
       {
         year: 1,
@@ -243,8 +226,6 @@ export const mockStudents: Student[] = [
           { code: "21CS206ES", name: "PROGRAMMING FOR PROBLEM SOLVING LAB", grade: "O", gradePoints: 10, credits: 1.5 },
           { code: "21MC209ES", name: "ENVIRONMENTAL SCIENCE", grade: "PASS", gradePoints: 0, credits: 0 },
         ],
-        totalCredits: 18,
-        sgpa: 7.36,
       },
       {
         year: 2,
@@ -259,8 +240,6 @@ export const mockStudents: Student[] = [
           { code: "21CS307PC", name: "IT WORKSHOP", grade: "O", gradePoints: 10, credits: 1.5 },
           { code: "21CS308PC", name: "DATABASE MANAGEMENT SYSTEMS LAB", grade: "A", gradePoints: 8, credits: 1.5 },
         ],
-        totalCredits: 21.5,
-        sgpa: 7.23,
       },
       {
         year: 2,
@@ -287,20 +266,17 @@ export const mockStudents: Student[] = [
           },
           { code: "21CS408PC", name: "OBJECT ORIENTED PROGRAMMING LAB", grade: "A", gradePoints: 8, credits: 1.5 },
         ],
-        totalCredits: 19.5,
-        sgpa: 7.41,
       },
     ],
   },
-
-   {
+  {
     id: "DEMO005",
     name: "ROHAN DEMO",
     email: "demo005@example.com",
     parentName: "DEMO PARENT",
     parentContact: "00000 00000",
     address: "SAMPLE ADDRESS, HYDERABAD",
-    photo: "/images/student-photo.jpg",
+    photo: "/images/student-placeholder.svg",
     semesters: [
       {
         year: 1,
@@ -321,8 +297,6 @@ export const mockStudents: Student[] = [
           },
           { code: "21EE108ES", name: "BASIC ELECTRICAL ENGINEERING LAB", grade: "O", gradePoints: 10, credits: 1 },
         ],
-        totalCredits: 19,
-        sgpa: 7.68,
       },
       {
         year: 1,
@@ -336,8 +310,6 @@ export const mockStudents: Student[] = [
           { code: "21CS206ES", name: "PROGRAMMING FOR PROBLEM SOLVING LAB", grade: "O", gradePoints: 10, credits: 1.5 },
           { code: "21MC209ES", name: "ENVIRONMENTAL SCIENCE", grade: "PASS", gradePoints: 0, credits: 0 },
         ],
-        totalCredits: 18,
-        sgpa: 7.36,
       },
       {
         year: 2,
@@ -352,8 +324,6 @@ export const mockStudents: Student[] = [
           { code: "21CS307PC", name: "IT WORKSHOP", grade: "O", gradePoints: 10, credits: 1.5 },
           { code: "21CS308PC", name: "DATABASE MANAGEMENT SYSTEMS LAB", grade: "A", gradePoints: 8, credits: 1.5 },
         ],
-        totalCredits: 21.5,
-        sgpa: 7.23,
       },
       {
         year: 2,
@@ -380,16 +350,19 @@ export const mockStudents: Student[] = [
           },
           { code: "21CS408PC", name: "OBJECT ORIENTED PROGRAMMING LAB", grade: "A", gradePoints: 8, credits: 1.5 },
         ],
-        totalCredits: 19.5,
-        sgpa: 7.41,
       },
     ],
   },
-
-  
 ]
 
 // Function to get student by ID
 export function getStudentById(id: string): Student | undefined {
-  return mockStudents.find((student) => student.id === id)
+  return mockStudents.find((student) => student.id === id.trim().toUpperCase())
+}
+
+// Worked out from the subjects, so the totals always match the table.
+export function getSemesterTotals({ subjects }: Semester) {
+  const credits = subjects.reduce((sum, subject) => sum + subject.credits, 0)
+  const points = subjects.reduce((sum, subject) => sum + subject.gradePoints * subject.credits, 0)
+  return { credits, sgpa: credits === 0 ? 0 : points / credits }
 }
